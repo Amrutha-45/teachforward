@@ -15,8 +15,12 @@ export default function About() {
           </div>
           <div>
             <h2 className="text-3xl font-bold text-navy-800">About {SITE.community}</h2>
-            <p className="mt-4 text-lg">{SITE.community} is the community behind TeachForward.</p>
-            <p className="mt-4 rounded-xl border border-dashed border-navy-200 p-4">[Add the history, purpose and activities of {SITE.community} here.]</p>
+            <div className="mt-4 space-y-4 text-lg">
+              <p>Hidden Gems Community is the community behind TeachForward, an initiative focused on empowering educators through technology and continuous learning.</p>
+              <p>The community aims to create opportunities for teachers to explore innovative teaching practices, enhance their digital skills, and adapt to the evolving educational landscape.</p>
+              <p>Through TeachForward, Hidden Gems Community seeks to encourage collaboration, knowledge sharing, and the effective use of technology in education.</p>
+              <p>Our purpose is to empower educators with the knowledge and skills needed to make learning more engaging, effective, and future-ready.</p>
+            </div>
           </div>
         </div>
       </Section>
