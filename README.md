@@ -1,101 +1,135 @@
-# TeachForward – The Educator Development Initiative
+# 🎓 TeachForward – The Educator Development Initiative
 
-Website by Hidden Gems Community. **Empowering Educators. Transforming Education.**
+### Empowering Educators. Transforming Education.
 
-Built with React, Vite, Tailwind CSS v4, React Router and Supabase (JavaScript).
+**TeachForward** is an educator development initiative by **Hidden Gems Community**, designed to empower educators through professional development, training opportunities, and collaborative learning.
 
-## 1. Run it on your computer
+The platform provides information about the initiative, training sessions, program objectives, and educator registration. It also includes an administrative dashboard to manage registrations and contact messages.
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+---
 
-```bash
-cd teachforward
-npm install
-cp .env.example .env      # Windows: copy .env.example .env
-npm run dev
+## 🌟 Features
+
+- **Home Page** – Introduction to the TeachForward initiative.
+- **About Us** – Mission, vision, and information about the initiative.
+- **Program Overview** – Training objectives, target audience, and training areas.
+- **Training Sessions** – Information about sessions, trainers, dates, and learning opportunities.
+- **Educator Registration** – Allows educators to register for training sessions.
+- **Contact Us** – Enables users to send inquiries and messages.
+- **Admin Dashboard** – Manage educator registrations and contact messages.
+- **Admin Authentication** – Secure administrator sign-in.
+- **Responsive Design** – Accessible across different screen sizes.
+- **Supabase Integration** – Authentication and database management.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| Vite | Development server and build tool |
+| Tailwind CSS v4 | Styling and responsive design |
+| React Router | Client-side navigation |
+| JavaScript | Application functionality |
+| Supabase | Authentication and database |
+| PostgreSQL | Data storage |
+| Git & GitHub | Version control and collaboration |
+| Vercel | Deployment |
+
+---
+
+## 🔄 Project Workflow
+
+1. Visitors access the TeachForward website.
+2. They explore the initiative, program overview, and training sessions.
+3. Educators register for available sessions.
+4. Registration details are stored in the Supabase database.
+5. Visitors can submit inquiries through the Contact Us form.
+6. Administrators sign in through the Admin Portal.
+7. Administrators manage registrations and contact messages through the dashboard.
+
+---
+
+## 🗂️ Project Structure
+
+```text
+teachforward/
+│
+├── public/
+│   └── assets/
+│       └── teachforward-logo.png
+│
+├── src/
+│   ├── components/       # Reusable UI components
+│   ├── layouts/          # Public and admin layouts
+│   ├── pages/            # Website pages
+│   ├── hooks/             # Custom React hooks
+│   ├── lib/               # Supabase client and utilities
+│   ├── data/              # Website content
+│   ├── index.css          # Global styles
+│   └── main.jsx           # Application entry point
+│
+├── supabase/
+│   └── schema.sql         # Database schema and security rules
+│
+├── .env.example           # Environment variable template
+├── package.json
+├── vercel.json
+└── README.md
 ```
 
-Open the address shown (usually http://localhost:5173). The pages work without Supabase, but the
-forms will say that nothing was saved and admin sign in stays disabled.
+---
 
-## 2. Connect Supabase
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and click **Run**.
-3. Copy the **Project URL** and the **publishable** (or legacy **anon**) key from the project's API settings into `.env`:
-   ```
-   VITE_SUPABASE_URL=https://abcd1234.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-key
-   ```
-   Never use the `secret` / `service_role` key. Anything starting with `VITE_` is visible to visitors.
-4. Restart `npm run dev`.
+## 🚀 Deployment
 
-### Create an administrator
+TeachForward can be deployed using Vercel.
 
-1. **Authentication > Users > Add user**. Enter an email and a strong password, and mark the email as confirmed.
-2. In the **SQL Editor** run, using that email:
-   ```sql
-   insert into public.admin_users (user_id)
-   select id from auth.users where email = 'you@example.com';
-   ```
-3. In the authentication sign-in settings, turn **off** "Allow new users to sign up".
-4. Go to `/admin` and sign in.
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Select Vite as the framework preset.
+4. Configure the Supabase environment variables.
+5. Click Deploy.
 
-To remove an admin: `delete from public.admin_users where user_id = (select id from auth.users where email = 'you@example.com');`
+The website will be accessible through a public deployment URL.
 
-### Check that it works
+---
 
-- Submit a registration, then find it in the admin dashboard.
-- Submit the same email for the same session again. You should see "already registered".
-- Send a contact message and look in the **Messages** tab.
-- Change a status, then delete the test entry.
+## 🔐 Security
 
-## 3. Deploy on Vercel
+- Supabase Row Level Security (RLS) is used to protect registration and message data.
+- Administrative access is restricted to authorized users.
+- Environment variables are used for Supabase configuration.
+- Secret and service role keys must never be exposed in frontend code.
+- Database access is controlled through Supabase security policies.
 
-1. Push the project to a GitHub repository (`.env` is ignored by Git).
-2. In [vercel.com](https://vercel.com) choose **Add New > Project** and import the repository. Framework preset: **Vite**.
-3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under **Environment Variables**.
-4. Click **Deploy**. If you change the variables later, redeploy.
+---
 
-`vercel.json` makes page addresses such as `/about` work when refreshed.
+## 🎯 Project Objective
 
-## 4. Edit the content
+The primary objective of TeachForward is to support educator development by providing access to professional learning opportunities, training sessions, and educational resources through a centralized web platform.
 
-| What | File |
-| --- | --- |
-| Email, phone, venue, social links | `src/data/site.js` |
-| Sessions, dates, trainers, FAQs, benefits | `src/data/content.js` |
-| Mission, vision, About text | `src/pages/About.jsx` |
-| Objectives, audience, training areas | `src/pages/ProgramOverview.jsx` |
-| Colours and fonts | top of `src/index.css` |
-| Logo | replace `public/assets/teachforward-logo.png` |
+---
 
-Trainer photos: put a file in `public/` and set `photo: '/name.jpg'`.
+## 👥 About
 
-### Before launch
+**TeachForward – The Educator Development Initiative**
 
-- [ ] Replace the sample sessions, topics and learning methods.
-- [ ] Confirm the mission, vision, objectives and audience wording.
-- [ ] Add the Hidden Gems Community description, trainers and contact details.
-- [ ] Answer the "To be announced" FAQs.
-- [ ] Add a privacy notice (the site collects names, emails and phone numbers).
+Developed by **Hidden Gems Community**
 
-## Security notes
+*Empowering Educators. Transforming Education.*
 
-- Row Level Security lets visitors **only add** registrations and messages. Only users listed in `admin_users` can read, change or delete them.
-- No admin email or password is stored in the code.
-- The forms have a simple hidden-field spam trap. It will not stop a determined bot; for a public launch, consider a CAPTCHA checked by a Supabase Edge Function.
-- The "already registered" message means someone who knows an email address could learn whether it is registered for a session. To avoid that, remove the unique index in `schema.sql` (duplicates will then be allowed).
+---
 
-## Folder structure
+## 🌱 Future Enhancements
 
-```
-public/assets/     official logo
-src/components/    reusable pieces (navbar, footer, cards, form fields, modal)
-src/layouts/       public and admin page frames
-src/pages/         one file per page; admin/ holds login and dashboard
-src/hooks/         form handling and admin sign in
-src/lib/           Supabase client, validation, admin database calls
-src/data/          editable text content
-supabase/          database schema and security rules
-```
+- Enhanced educator learning resources
+- Expanded training programs
+- Improved registration experience
+- Additional administrative features
+- More interactive educator engagement
+
+---
+
+⭐ If you find this project meaningful, consider giving the repository a star!
